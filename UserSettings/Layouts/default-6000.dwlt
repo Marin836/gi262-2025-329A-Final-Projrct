@@ -570,6 +570,7 @@ MonoBehaviour:
         m_rawData: 0
       m_ExpandedIDs:
       - m_rawData: 568105589213755964
+      - m_rawData: 568105584918849514
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -1235,9 +1236,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: 279.59998, y: 751.4, z: 0}
+    m_Target: {x: 342.515, y: 743.8264, z: -16.288467}
     speed: 2
-    m_Value: {x: 279.59998, y: 751.4, z: 0}
+    m_Value: {x: 342.515, y: 743.8264, z: -16.288467}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1284,13 +1285,13 @@ MonoBehaviour:
     m_gridOpacity: 0.5
     m_NearestPlaneToHandleMode: 0
   m_Rotation:
-    m_Target: {x: 0.11077079, y: 0.001492031, z: -0.00016643693, w: 0.99383974}
+    m_Target: {x: 0.121023215, y: 0.053576857, z: -0.006541855, w: 0.9911754}
     speed: 2
-    m_Value: {x: -0.11077079, y: -0.001492031, z: 0.00016643693, w: -0.99383974}
+    m_Value: {x: -0.12102321, y: -0.053576857, z: 0.006541855, w: -0.9911754}
   m_Size:
-    m_Target: 103.07765
+    m_Target: 248.59384
     speed: 2
-    m_Value: 103.07765
+    m_Value: 248.59384
   m_Ortho:
     m_Target: 0
     speed: 2
@@ -1501,11 +1502,11 @@ MonoBehaviour:
     m_IsLocked: 0
   m_LastLocalAssetsSearchArea: 1
   m_FolderTreeState:
-    scrollPos: {x: 0, y: 0}
+    scrollPos: {x: 0, y: 59}
     m_SelectedIDs:
-    - m_rawData: 568105584918851104
+    - m_rawData: 568105584918850230
     m_LastClickedID:
-      m_rawData: 568105584918851104
+      m_rawData: 568105584918850230
     m_ExpandedIDs:
     - m_rawData: 0
     - m_rawData: 568105584918846136
@@ -1527,7 +1528,7 @@ MonoBehaviour:
       m_OriginalEventType: 11
       m_IsRenamingFilename: 1
       m_TrimLeadingAndTrailingWhitespace: 0
-      m_ClientGUIView: {fileID: 0}
+      m_ClientGUIView: {fileID: 9}
     m_SearchString: 
     m_CreateAssetUtility:
       m_EndAction: {fileID: 0}
@@ -1573,9 +1574,9 @@ MonoBehaviour:
       m_ResourceFile: 
   m_ListAreaState:
     m_SelectedInstanceIDs:
-    - m_rawData: 568105584918842636
+    - m_rawData: 568105584918831736
     m_LastClickedEntityId:
-      m_rawData: 568105584918842636
+      m_rawData: 568105584918831736
     m_HadKeyboardFocusLastEvent: 1
     m_ExpandedInstanceIDs: []
     m_RenameOverlay:

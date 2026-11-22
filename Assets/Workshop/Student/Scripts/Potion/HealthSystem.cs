@@ -1,4 +1,5 @@
-using UnityEngine;
+﻿using UnityEngine;
+using UnityEngine.UI;
 using TMPro;
 
 public class HealthSystem : MonoBehaviour
@@ -8,6 +9,9 @@ public class HealthSystem : MonoBehaviour
 
     public TMP_Text hpText;
     public TMP_Text deathText;
+
+    // เพิ่มตัวแปรหลอด HP
+    public Image hpBarFill;
 
     private bool isDead = false;
 
@@ -31,9 +35,7 @@ public class HealthSystem : MonoBehaviour
         UpdateHealthUI();
 
         if (currentHealth <= 0)
-        {
             Die();
-        }
     }
 
     public void AddHealth(int amount)
@@ -48,8 +50,16 @@ public class HealthSystem : MonoBehaviour
 
     void UpdateHealthUI()
     {
+        // อัปเดตข้อความ HP
         if (hpText != null)
             hpText.text = "HP: " + currentHealth + " / " + maxHealth;
+
+        // อัปเดตหลอดเลือด
+        if (hpBarFill != null)
+        {
+            hpBarFill.fillAmount =
+                (float)currentHealth / maxHealth;
+        }
     }
 
     void Die()

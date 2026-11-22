@@ -91,5 +91,15 @@ using UnityEngine;
             }
         }
     }
+
+    public void SetHint(string hint)
+    {
+        DialogueNode greeting = new DialogueNode(hint);
+        DialogueNode goodbye = new DialogueNode("ขอให้โชคดีในการเดินทาง!");
+
+        greeting.AddNext(goodbye, "เข้าใจแล้ว");
+
+        tree = new DialogueTree(greeting);
+    }
 }
 

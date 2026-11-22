@@ -9,17 +9,23 @@ public class NPC : Identity
 
     public override bool Hit()
     {
-        // ตรวจสอบว่าผู้เล่นมีไอเท็มที่ต้องการหรือไม่
         if (canTalk)
         {
-            dialogueUI.Setup(dialogueSeauen);
+            if (mapGenerator == null)
+            {
+                Debug.LogWarning("NPC ไม่มี MapGenerator");
+                return false;
+            }
+
+            dialogueSeauen.SetHint(mapGenerator.GetQuestHint());
             dialogueSeauen.dialogueUI = dialogueUI;
+
+            dialogueUI.Setup(dialogueSeauen);
+
             return false;
         }
-        else
-        {
-            Debug.Log("I not neet to talk to you");
-            return false;
-        }
+
+        Debug.Log("I not need to talk to you");
+        return false;
     }
 }

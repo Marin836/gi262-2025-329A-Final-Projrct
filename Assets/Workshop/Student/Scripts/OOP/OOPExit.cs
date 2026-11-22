@@ -15,14 +15,14 @@ namespace Solution
         public void Unlock()
         {
             isLocked = false;
-            Debug.Log("ทางออกปลดล็อกแล้ว!");
+            Debug.Log("ปลดล็อกประตูแล้ว: " + isLocked);
         }
 
         public override bool Hit()
         {
             if (isLocked)
             {
-                Debug.Log("ทางออกยังล็อกอยู่! ต้องหากุญแจก่อน");
+                Debug.Log("ทางออกยังล็อกอยู่! ต้องเก็บกุญแจและกระดาษให้ครบตามลำดับภารกิจ");
                 return false;
             }
 

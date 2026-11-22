@@ -16,33 +16,36 @@ public class DialogueUI : MonoBehaviour
     // เก็บปุ่มที่ถูกสร้างขึ้น เพื่อนำไปทำลาย/ซ่อนในภายหลัง
     private List<Button> activeButtons = new List<Button>();
 
+    private void Start()
+    {
+        dialoguePanel.SetActive(false);
+    }
+
     public void Setup(DialogueSequen sequen)
     {
+        Debug.Log("DIALOGUE SETUP CALLED");
+
         this.InterractNpcSequen = sequen;
+
+        dialoguePanel.SetActive(true);
+        gameObject.SetActive(true);
+
         DialogueNode currentNode = InterractNpcSequen.tree.root;
         ShowDialogue(currentNode);
 
         closeButtonDialogue.SetActive(false);
-        gameObject.SetActive(true);
     }
 
     public void ShowDialogue(DialogueNode node)
     {
-        InterractNpcSequen.currentNode = node;
+        npcText.gameObject.SetActive(true);
+        npcText.color = Color.black;
+        npcText.text = "TEST MESSAGE";
+        npcText.ForceMeshUpdate();
 
-        // 1. แสดงข้อความของ NPC
-        npcText.text = node.text;
-
-        // 2. ล้างปุ่มตัวเลือกเก่า
-        ClearChoices();
-
-        // 3. สร้างปุ่มตัวเลือกใหม่ตาม nexts
-        var choices = new List<string>(node.nexts.Keys);
-        for (int i = 0; i < choices.Count; i++)
-        {
-            string choiceText = choices[i];
-            CreateChoiceButton(choiceText, i);
-        }
+        Debug.Log("Text Object: " + npcText.name);
+        Debug.Log("Text Active: " + npcText.gameObject.activeInHierarchy);
+        Debug.Log("Text: " + npcText.text);
     }
 
     private void CreateChoiceButton(string text, int index)

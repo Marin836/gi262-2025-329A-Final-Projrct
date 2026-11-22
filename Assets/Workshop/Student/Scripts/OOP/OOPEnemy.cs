@@ -6,6 +6,48 @@ namespace Solution
     public class OOPEnemy : Character
     {
         public TMP_Text txtHp;
+        [Header("Potion Theft")]
+        [SerializeField] private bool hasStolenPotion = false;
+
+        private bool TryStealPotion(int x, int y)
+        {
+            Collider2D[] hits =
+                Physics2D.OverlapPointAll(new Vector2(x, y));
+
+            foreach (Collider2D hit in hits)
+            {
+                if (hit == null) continue;
+
+                HealthPotion blue =
+                    hit.GetComponentInParent<HealthPotion>();
+
+                RedPotion red =
+                    hit.GetComponentInParent<RedPotion>();
+
+                GreenPotion green =
+                    hit.GetComponentInParent<GreenPotion>();
+
+                GameObject potion = null;
+
+                if (blue != null)
+                    potion = blue.gameObject;
+                else if (red != null)
+                    potion = red.gameObject;
+                else if (green != null)
+                    potion = green.gameObject;
+
+                if (potion != null)
+                {
+                    Destroy(potion);
+
+                    Debug.Log(name + " ขโมย Potion สำเร็จ!");
+
+                    return true;
+                }
+            }
+
+            return false;
+        }
 
         public override void SetUP()
         {
@@ -81,36 +123,40 @@ namespace Solution
 
         public void RandomMove()
         {
-            if (!isAlive) return;
+            if (!isAlive || mapGenerator == null) return;
 
             int toX = positionX;
             int toY = positionY;
+
             int random = Random.Range(0, 4);
 
             switch (random)
             {
-                case 0:
-                    // Up
-                    toY += 1;
-                    break;
-                case 1:
-                    // Down
-                    toY -= 1;
-                    break;
-                case 2:
-                    // Left
-                    toX -= 1;
-                    break;
-                case 3:
-                    // Right
-                    toX += 1;
-                    break;
+                case 0: toY++; break;
+                case 1: toY--; break;
+                case 2: toX--; break;
+                case 3: toX++; break;
             }
 
-            if (!HasPlacement(toX, toY))
+            // ตรวจขอบแผนที่
+            if (toX < 0 || toX >= mapGenerator.X ||
+                toY < 0 || toY >= mapGenerator.Y)
+                return;
+
+            // ตรวจสิ่งกีดขวาง
+            if (mapGenerator.GetMapData(toX, toY) != null)
+                return;
+
+            // แย่ง Potion ได้เพียงครั้งเดียว
+            if (!hasStolenPotion)
             {
-                UpdatePosition(toX, toY);
+                if (TryStealPotion(toX, toY))
+                {
+                    hasStolenPotion = true;
+                }
             }
+
+            UpdatePosition(toX, toY);
         }
     }
 }

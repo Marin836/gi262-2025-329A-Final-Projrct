@@ -175,36 +175,55 @@ namespace Solution
 
             if (targetObj != null)
             {
-                // 1. เจอกุญแจ
+                // 1. เก็บกุญแจ
                 KeyItem keyItem = targetObj.GetComponent<KeyItem>();
-                bool isKeyByName = targetObj.Name != null &&
-                                   targetObj.Name.ToLower().Contains("key");
 
-                if (keyItem != null || isKeyByName)
+                if (keyItem != null)
                 {
-                    OOPExit exitObj =
-                        UnityEngine.Object.FindFirstObjectByType<OOPExit>();
+                    bool collected = keyItem.Hit();
 
-                    if (exitObj != null)
-                        exitObj.Unlock();
+                    if (collected)
+                        MoveTo(targetX, targetY, deltaX, deltaY);
 
-                    mapGenerator.mapdata[targetX, targetY] = null;
-                    Destroy(targetObj.gameObject);
-
-                    MoveTo(targetX, targetY, deltaX, deltaY);
-                    return true;
+                    return collected;
                 }
 
-                // 2. เจอประตู
+                // 2. เก็บกระดาษภารกิจ
+                OOPFireStormItem paperItem =
+                    targetObj.GetComponent<OOPFireStormItem>();
+
+                if (paperItem != null)
+                {
+                    bool collected = paperItem.Hit();
+
+                    if (collected)
+                        MoveTo(targetX, targetY, deltaX, deltaY);
+
+                    return collected;
+                }
+
+                // 3. เจอ NPC
+                NPC npc = targetObj.GetComponent<NPC>();
+
+                if (npc != null)
+                {
+                    npc.Hit();
+                    return false;
+                }
+
+                // 4. เจอประตู
                 OOPExit exit = targetObj.GetComponent<OOPExit>();
+
                 if (exit != null)
                 {
                     exit.Hit();
                     return false;
                 }
 
-                // 3. เจอไอเทม
-                CollectAbleItem item = targetObj.GetComponent<CollectAbleItem>();
+                // 5. เจอไอเทมทั่วไป
+                CollectAbleItem item =
+                    targetObj.GetComponent<CollectAbleItem>();
+
                 if (item != null)
                 {
                     item.Hit();
@@ -212,8 +231,9 @@ namespace Solution
                     return true;
                 }
 
-                // 4. เจอศัตรู
+                // 6. เจอศัตรู
                 OOPEnemy enemy = targetObj.GetComponent<OOPEnemy>();
+
                 if (enemy != null)
                 {
                     int damage = redPotionActive
@@ -223,11 +243,9 @@ namespace Solution
                     enemy.TakeDamage(damage);
 
                     redPotionActive = false;
-
                     UpdateAttackUI();
 
                     Debug.Log("Player Damage: " + damage);
-
                     return false;
                 }
 
