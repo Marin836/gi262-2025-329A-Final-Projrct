@@ -9,6 +9,12 @@ public class NPC : Identity
 
     public override bool Hit()
     {
+        if (dialogueSeauen == null || dialogueUI == null)
+        {
+            Debug.LogWarning("NPC ยังไม่ได้ลาก DialogueSequen หรือ DialogueUI มาใส่");
+            return false;
+        }
+
         if (canTalk)
         {
             if (mapGenerator == null)

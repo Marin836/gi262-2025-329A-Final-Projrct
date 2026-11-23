@@ -30,33 +30,65 @@ public class DialogueUI : MonoBehaviour
         dialoguePanel.SetActive(true);
         gameObject.SetActive(true);
 
-        DialogueNode currentNode = InterractNpcSequen.tree.root;
-        ShowDialogue(currentNode);
+        InterractNpcSequen.currentNode = InterractNpcSequen.tree.root;
+
+        ShowDialogue(InterractNpcSequen.currentNode);
 
         closeButtonDialogue.SetActive(false);
     }
 
     public void ShowDialogue(DialogueNode node)
     {
-        npcText.gameObject.SetActive(true);
-        npcText.color = Color.black;
-        npcText.text = "TEST MESSAGE";
-        npcText.ForceMeshUpdate();
+        if (node == null) return;
 
-        Debug.Log("Text Object: " + npcText.name);
-        Debug.Log("Text Active: " + npcText.gameObject.activeInHierarchy);
-        Debug.Log("Text: " + npcText.text);
+        if (dialoguePanel != null && !dialoguePanel.activeSelf)
+        {
+            dialoguePanel.SetActive(true);
+        }
+
+        npcText.gameObject.SetActive(true);
+        npcText.text = node.text ?? string.Empty;
+
+        ClearChoices();
+
+        if (node.nexts != null)
+        {
+            var choices = new List<string>(node.nexts.Keys);
+            for (int i = 0; i < choices.Count; i++)
+            {
+                CreateChoiceButton(choices[i], i);
+            }
+        }
+
+        // บังคับอัปเดต Layout ให้ RectTransform และ TMP คำนวณขนาดให้เสร็จเรียบร้อย
+        Canvas.ForceUpdateCanvases();
+        if (choiceContainer is RectTransform containerRect)
+        {
+            LayoutRebuilder.ForceRebuildLayoutImmediate(containerRect);
+        }
     }
 
     private void CreateChoiceButton(string text, int index)
     {
+        Debug.Log("CREATE BUTTON: " + text);
+
         Button newButton = Instantiate(choiceButtonPrefab, choiceContainer);
 
-        // ตั้งค่าข้อความบนปุ่ม
-        newButton.GetComponentInChildren<TextMeshProUGUI>().text = text;
+        TextMeshProUGUI buttonText =
+            newButton.GetComponentInChildren<TextMeshProUGUI>(true);
 
-        // เพิ่ม Listener เมื่อกดปุ่ม
-        // ใช้ Lambda Expression เพื่อส่ง index กลับไปให้ DialogueManager
+        if (buttonText != null)
+        {
+            buttonText.gameObject.SetActive(true);
+            buttonText.text = text;
+            buttonText.color = Color.black;
+            Debug.Log("BUTTON TEXT SET: " + buttonText.text);
+        }
+        else
+        {
+            Debug.LogError("ไม่พบ TextMeshPro ใน Button Prefab");
+        }
+
         newButton.onClick.AddListener(() => OnChoiceSelected(index));
 
         activeButtons.Add(newButton);
@@ -66,14 +98,18 @@ public class DialogueUI : MonoBehaviour
     {
         foreach (Button button in activeButtons)
         {
-            Destroy(button.gameObject);
+            if (button != null)
+            {
+                button.gameObject.SetActive(false);
+                Destroy(button.gameObject);
+            }
         }
         activeButtons.Clear();
     }
 
     private void OnChoiceSelected(int index)
     {
-        // ส่ง index ของตัวเลือกที่ผู้เล่นเลือกกลับไปให้ DialogueManager จัดการ
+        Debug.Log("กดตัวเลือกแล้ว: " + index);
         InterractNpcSequen.SelectChoice(index);
     }
     public void ShowCloseButtonDialog() {
@@ -84,4 +120,6 @@ public class DialogueUI : MonoBehaviour
         dialoguePanel.SetActive(false);
         ClearChoices();
     }
+
+
 }
