@@ -216,7 +216,13 @@ namespace Solution
 
                 if (exit != null)
                 {
-                    exit.Hit();
+                    bool completed = exit.Hit();
+
+                    if (completed)
+                    {
+                        FindObjectOfType<WinUI>().ShowWin();
+                    }
+
                     return false;
                 }
 
@@ -294,6 +300,13 @@ namespace Solution
 
         private void Update()
         {
+
+            if (WinUI.HasWon)
+                return;
+
+            if (DialogueUI.IsDialogueOpen)
+                return;
+
             if (!isAlive || isAutoMoving)
             {
                 return;

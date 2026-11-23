@@ -12,6 +12,7 @@ public class DialogueUI : MonoBehaviour
     public Button choiceButtonPrefab; // ลาก Prefab ปุ่มตัวเลือกมาใส่
     public GameObject closeButtonDialogue;
     private DialogueSequen InterractNpcSequen;
+    public static bool IsDialogueOpen = false;
 
     // เก็บปุ่มที่ถูกสร้างขึ้น เพื่อนำไปทำลาย/ซ่อนในภายหลัง
     private List<Button> activeButtons = new List<Button>();
@@ -23,6 +24,8 @@ public class DialogueUI : MonoBehaviour
 
     public void Setup(DialogueSequen sequen)
     {
+        IsDialogueOpen = true;
+
         Debug.Log("DIALOGUE SETUP CALLED");
 
         this.InterractNpcSequen = sequen;
@@ -117,6 +120,7 @@ public class DialogueUI : MonoBehaviour
     }
     public void HideDialogue()
     {
+        IsDialogueOpen = false;
         dialoguePanel.SetActive(false);
         ClearChoices();
     }
